@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fb">
+  <meta name="description" content="Vinay Patel — Full Stack Software Engineer building modern web applications, AI-powered tools and real-time systems.">
+  <title>Vinay Patel — Full Stack Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f8f9fb;
+      --surface: #ffffff;
+      --surface-soft: #f3f5f7;
+      --ink: #17212b;
+      --muted: #687581;
+      --faint: #929ca6;
+      --line: #e7ebef;
+      --accent: #267565;
+      --accent-strong: #1c5f52;
+      --accent-soft: #eaf4f1;
+      --shadow: 0 12px 34px rgba(24, 39, 52, .075), 0 2px 8px rgba(24,39,52,.035);
+      --nav-shadow: 0 8px 26px rgba(24, 39, 52, .08), 0 1px 3px rgba(24,39,52,.04);
+      --radius: 18px;
+      --ease: cubic-bezier(.22,.68,0,1);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111719;
+      --surface: #192123;
+      --surface-soft: #202a2c;
+      --ink: #edf3f1;
+      --muted: #a4b2b0;
+      --faint: #778784;
+      --line: #2b3939;
+      --accent: #72b9a6;
+      --accent-strong: #91d0bd;
+      --accent-soft: #203b35;
+      --shadow: 0 14px 36px rgba(0,0,0,.24), 0 2px 8px rgba(0,0,0,.13);
+      --nav-shadow: 0 8px 26px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body { margin: 0; background: var(--page); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.65; transition: background .28s ease, color .28s ease; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    .wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
+    .nav-wrap { position: sticky; top: 16px; z-index: 20; width: min(1080px, calc(100% - 40px)); margin: 16px auto 0; }
+    .navbar { min-height: 62px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 18px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 78%, transparent); border-radius: 16px; box-shadow: var(--nav-shadow); transition: background .28s ease, border-color .28s ease; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 680; letter-spacing: -.025em; white-space: nowrap; }
+    .brand-mark { width: 29px; height: 29px; border-radius: 9px; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 11px; font-weight: 750; letter-spacing: -.04em; }
+    [data-theme="dark"] .brand-mark { color: #10231e; }
+    .nav-links { display: flex; gap: 30px; align-items: center; margin-left: auto; margin-right: 14px; }
+    .nav-links a { color: var(--muted); font-size: 13px; font-weight: 550; transition: color .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+    .theme-toggle { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
+    .theme-toggle:hover { background: var(--surface-soft); transform: translateY(-1px); }
+    .theme-toggle svg { width: 17px; height: 17px; }
+    .sun-icon { display: none; }
+    [data-theme="dark"] .sun-icon { display: block; }
+    [data-theme="dark"] .moon-icon { display: none; }
+    main { padding-top: 70px; }
+    .hero { display: grid; grid-template-columns: minmax(250px, 350px) minmax(0, 1fr); align-items: center; gap: clamp(44px, 8vw, 96px); max-width: 920px; margin: 0 auto; padding: 0 0 76px; }
+    .portrait-frame { position: relative; max-width: 330px; aspect-ratio: 4 / 4.65; padding: 9px; border-radius: 22px; background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 19%, var(--surface)), var(--surface) 58%); box-shadow: var(--shadow); }
+    .profile-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 15px; }
+    .portrait-placeholder { width: 100%; height: 100%; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; border-radius: 15px; background: radial-gradient(ellipse at 50% 37%, color-mix(in srgb, var(--accent) 16%, var(--surface)) 0, var(--surface-soft) 60%, var(--surface) 100%); color: var(--muted); }
+    .portrait-placeholder::before, .portrait-placeholder::after { content: ""; position: absolute; border: 1px solid color-mix(in srgb, var(--accent) 17%, transparent); border-radius: 50%; }
+    .portrait-placeholder::before { width: 240px; height: 240px; }
+    .portrait-placeholder::after { width: 192px; height: 192px; }
+    .portrait-monogram { z-index: 1; width: 102px; height: 102px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--accent); box-shadow: 0 8px 24px rgba(24,39,52,.09); font-size: 27px; letter-spacing: -.06em; font-weight: 650; }
+    .portrait-note { position: absolute; z-index: 1; bottom: 24px; font-size: 11px; letter-spacing: .055em; text-transform: uppercase; color: var(--faint); }
+    .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--accent); font-size: 12px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 18px; height: 1px; background: var(--accent); }
+    h1 { margin: 9px 0 1px; font-size: clamp(39px, 5.2vw, 57px); line-height: 1.08; letter-spacing: -.055em; font-weight: 690; }
+    .role { margin: 7px 0 18px; color: var(--muted); font-size: clamp(17px, 2vw, 20px); letter-spacing: -.025em; font-weight: 480; }
+    .intro { max-width: 545px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .skills { display: flex; gap: 22px; flex-wrap: wrap; margin: 24px 0 27px; padding: 0; list-style: none; }
+    .skills li { display: inline-flex; align-items: center; gap: 8px; font-weight: 610; font-size: 13px; letter-spacing: -.01em; }
+    .skill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .8; }
+    .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .button-primary { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; border-radius: 11px; background: var(--accent); color: #fff; font-weight: 600; font-size: 13px; box-shadow: 0 5px 14px color-mix(in srgb, var(--accent) 20%, transparent); transition: transform .2s, background .2s, box-shadow .2s; }
+    [data-theme="dark"] .button-primary { color: #12211e; }
+    .button-primary:hover { background: var(--accent-strong); transform: translateY(-1px); box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 25%, transparent); }
+    .button-primary svg, .social-link svg { width: 15px; height: 15px; }
+    .social-links { display: inline-flex; gap: 17px; align-items: center; }
+    .social-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 550; transition: color .2s; }
+    .social-link:hover { color: var(--accent); }
+    .section { padding: 64px 0; }
+    .section-divider { border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
+    .section-kicker { margin: 0 0 5px; color: var(--accent); font-size: 11px; font-weight: 660; text-transform: uppercase; letter-spacing: .12em; }
+    h2 { margin: 0; font-size: 27px; line-height: 1.2; letter-spacing: -.04em; font-weight: 660; }
+    .section-subtitle { color: var(--muted); margin: 0; font-size: 13px; }
+    .project-shell { overflow: hidden; position: relative; min-height: 272px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .project-track { display: grid; grid-template-columns: repeat(3, 100%); transition: transform .48s var(--ease); will-change: transform; }
+    .project { min-height: 270px; padding: clamp(25px, 4vw, 39px); display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: center; gap: 40px; }
+    .project-count { color: var(--faint); font-size: 11px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+    .project h3 { margin: 9px 0 10px; font-size: 22px; line-height: 1.25; letter-spacing: -.035em; font-weight: 650; }
+    .project p { max-width: 620px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.78; }
+    .tech-list { margin-top: 21px; display: flex; flex-wrap: wrap; gap: 7px 17px; color: var(--muted); font-size: 11px; font-weight: 560; }
+    .tech-list span { position: relative; }
+    .tech-list span:not(:last-child)::after { content: ""; position: absolute; width: 3px; height: 3px; top: 50%; right: -10px; border-radius: 50%; background: var(--accent); opacity: .65; }
+    .project-art { position: relative; height: 150px; display: grid; place-items: center; border-radius: 14px; overflow: hidden; background: linear-gradient(145deg, var(--accent-soft), var(--surface-soft)); }
+    .project-art::before, .project-art::after { content: ""; position: absolute; border: 1px solid color-mix(in srgb, var(--accent) 21%, transparent); border-radius: 50%; }
+    .project-art::before { width: 135px; height: 135px; }
+    .project-art::after { width: 102px; height: 102px; }
+    .art-icon { position: relative; z-index: 1; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 15px; background: var(--surface); color: var(--accent); box-shadow: 0 8px 18px rgba(25,50,45,.1); }
+    .art-icon svg { width: 24px; height: 24px; }
+    .slider-footer { display: flex; align-items: center; justify-content: space-between; padding: 17px 20px 19px; border-top: 1px solid var(--line); }
+    .slide-indicators { display: flex; align-items: center; gap: 7px; }
+    .slide-indicator { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: var(--line); cursor: pointer; transition: width .25s, background .25s; }
+    .slide-indicator[aria-current="true"] { width: 22px; background: var(--accent); }
+    .slide-controls { display: flex; gap: 8px; }
+    .slide-button { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+    .slide-button:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); background: var(--accent-soft); transform: translateY(-1px); }
+    .slide-button svg { width: 15px; height: 15px; }
+    .experience { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 8px; }
+    .experience-item { display: grid; grid-template-columns: 14px 1fr; gap: 15px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .timeline-mark { position: relative; display: flex; justify-content: center; }
+    .timeline-mark::before { content: ""; margin-top: 7px; width: 7px; height: 7px; border: 2px solid var(--accent); border-radius: 50%; background: var(--page); z-index: 1; }
+    .timeline-mark::after { content: ""; position: absolute; top: 15px; bottom: -18px; width: 1px; background: var(--line); }
+    .experience-item:nth-last-child(-n+2) .timeline-mark::after { display: none; }
+    .job-title { margin: 0; font-size: 14px; line-height: 1.5; font-weight: 620; letter-spacing: -.015em; }
+    .company { display: block; color: var(--muted); font-size: 12px; font-weight: 480; }
+    .job-date { margin-top: 4px; color: var(--faint); font-size: 11px; }
+    .contact-section { padding: 59px 0 72px; }
+    .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 27px 30px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .contact-panel h2 { font-size: 22px; }
+    .contact-panel p { color: var(--muted); margin: 6px 0 0; font-size: 13px; }
+    .contact-methods { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 15px 19px; }
+    .contact-email { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .contact-email svg { width: 16px; height: 16px; }
+    footer { padding: 20px 0 28px; border-top: 1px solid var(--line); color: var(--faint); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 14px; }
+    .footer-meta { color: var(--muted); }
+    :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 38px, 600px); }
+      .nav-wrap { width: calc(100% - 28px); top: 10px; margin-top: 10px; }
+      .navbar { min-height: 56px; padding: 0 14px; }
+      .nav-links { gap: 18px; margin-right: 4px; }
+      .nav-links a { font-size: 12px; }
+      main { padding-top: 48px; }
+      .hero { grid-template-columns: 220px 1fr; gap: 34px; padding-bottom: 59px; }
+      .portrait-frame { max-width: 220px; }
+      .portrait-monogram { width: 78px; height: 78px; font-size: 22px; }
+      .portrait-placeholder::before { width: 180px; height: 180px; }
+      .portrait-placeholder::after { width: 145px; height: 145px; }
+      .skills { gap: 14px; margin: 20px 0 23px; }
+      .section { padding: 52px 0; }
+      .project { grid-template-columns: minmax(0,1fr) 145px; gap: 24px; }
+      .project-art { height: 130px; }
+    }
+    @media (max-width: 560px) {
+      html { scroll-padding-top: 78px; }
+      .wrap { width: calc(100% - 36px); }
+      .nav-wrap { width: calc(100% - 24px); }
+      .navbar { gap: 8px; padding: 0 11px; }
+      .brand { gap: 7px; font-size: 13px; }
+      .brand-mark { width: 27px; height: 27px; }
+      .nav-links { gap: clamp(11px, 3.2vw, 17px); margin: 0 3px 0 auto; }
+      .nav-links a { font-size: 11px; }
+      .theme-toggle { width: 33px; height: 33px; flex: 0 0 33px; }
+      main { padding-top: 34px; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; gap: 28px; max-width: 440px; padding-bottom: 48px; }
+      .portrait-frame { width: 100%; max-width: none; aspect-ratio: 16 / 9; padding: 7px; border-radius: 17px; }
+      .portrait-placeholder { flex-direction: row; gap: 13px; border-radius: 12px; }
+      .portrait-placeholder::before { width: 180px; height: 180px; }
+      .portrait-placeholder::after { width: 140px; height: 140px; }
+      .portrait-monogram { width: 59px; height: 59px; font-size: 18px; }
+      .portrait-note { position: relative; bottom: auto; font-size: 10px; }
+      h1 { font-size: 42px; }
+      .role { margin-bottom: 13px; }
+      .intro { font-size: 13px; }
+      .skills { margin: 19px 0 22px; gap: 16px; }
+      .skills li { font-size: 12px; }
+      .section { padding: 45px 0; }
+      .section-heading { margin-bottom: 20px; align-items: start; }
+      h2 { font-size: 24px; }
+      .section-subtitle { display: none; }
+      .project-shell { min-height: 0; }
+      .project { min-height: 310px; grid-template-columns: 1fr; gap: 18px; padding: 24px 21px 20px; align-content: start; }
+      .project h3 { font-size: 19px; }
+      .project p { font-size: 12px; line-height: 1.72; }
+      .project-art { position: absolute; width: 72px; height: 62px; right: 18px; top: 17px; opacity: .9; }
+      .project-art::before { width: 68px; height: 68px; }
+      .project-art::after { width: 51px; height: 51px; }
+      .art-icon { width: 32px; height: 32px; border-radius: 10px; }
+      .art-icon svg { width: 17px; height: 17px; }
+      .project-copy { padding-right: 60px; }
+      .project p { margin-left: -0px; width: calc(100% + 60px); }
+      .tech-list { margin-top: 1px; row-gap: 6px; }
+      .slider-footer { padding: 12px 16px; }
+      .experience { grid-template-columns: 1fr; }
+      .experience-item:nth-last-child(-n+2) .timeline-mark::after { display: block; }
+      .experience-item:last-child .timeline-mark::after { display: none; }
+      .contact-section { padding: 42px 0 52px; }
+      .contact-panel { align-items: flex-start; flex-direction: column; gap: 18px; padding: 22px; }
+      .contact-panel h2 { font-size: 20px; }
+      .contact-email { font-size: 12px; }
+      .footer-inner { flex-direction: column; gap: 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Vinay Patel home"><span class="brand-mark" aria-hidden="true">VP</span><span>Vinay Patel</span></a>
+      <div class="nav-links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.1 15.3A8.5 8.5 0 0 1 8.7 3.9 8.6 8.6 0 1 0 20.1 15.3Z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+    </nav>
+  </div>
+  <main>
+    <section class="hero wrap" id="home" aria-labelledby="hero-title">
+      <div class="portrait-frame"><img class="profile-photo" src="vinaysingh.jpeg" alt="Vinay Patel"></div>
+      <div class="hero-copy">
+        <div class="eyebrow">Hello, I’m</div>
+        <h1 id="hero-title">Vinay Patel</h1>
+        <p class="role">Full Stack Software Engineer</p>
+        <p class="intro">I build scalable web applications, AI-powered products and real-time systems. With nearly two years of experience across backend development and the MERN stack, I turn thoughtful ideas into reliable software.</p>
+        <ul class="skills" aria-label="Primary technical skills"><li><span class="skill-dot"></span>React.js</li><li><span class="skill-dot"></span>Node.js</li><li><span class="skill-dot"></span>TypeScript</li></ul>
+        <div class="hero-actions"><a class="button-primary" href="#contact">Contact me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><div class="social-links"><a class="social-link" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub placeholder link">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a class="social-link" href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn placeholder link">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div></div>
+      </div>
+    </section>
+    <section class="section section-divider" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="section-kicker">Selected work</p><h2 id="projects-title">Projects</h2></div><p class="section-subtitle">A few things I’ve been building</p></div>
+        <div class="project-shell" aria-roledescription="carousel" aria-label="Selected projects">
+          <div class="project-track" id="projectTrack" aria-live="polite">
+            <article class="project" aria-label="Project 1 of 3">
+              <div class="project-copy"><span class="project-count">01 / 03</span><h3>YouMe <span style="color:var(--faint);font-weight:450">— Real-Time Video Collaboration</span></h3><p>A real-time video collaboration platform built with peer-to-peer communication and real-time signaling. Includes authentication, room management and exploration of SFU-based media architecture.</p><div class="tech-list"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Socket.IO</span><span>WebRTC</span><span>mediasoup</span></div></div>
+              <div class="project-art" aria-hidden="true"><span class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></span></div>
+            </article>
+            <article class="project" aria-label="Project 2 of 3">
+              <div class="project-copy"><span class="project-count">02 / 03</span><h3>RAG Chatbot <span style="color:var(--faint);font-weight:450">— AI Document Assistant</span></h3><p>An AI-powered document question-answering application. Document processing, text chunking, embeddings, vector search and LLM integration work together to provide contextual answers.</p><div class="tech-list"><span>React</span><span>Node.js</span><span>TypeScript</span><span>LlamaIndex</span><span>Gemini</span><span>MongoDB</span></div></div>
+              <div class="project-art" aria-hidden="true"><span class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/><path d="m9 9 1 1 2-2"/></svg></span></div>
+            </article>
+            <article class="project" aria-label="Project 3 of 3">
+              <div class="project-copy"><span class="project-count">03 / 03</span><h3>QuickMoney <span style="color:var(--faint);font-weight:450">— Micro-Loan Application</span></h3><p>A MERN-based micro-loan application designed to make the digital lending experience more streamlined, approachable and easy to use.</p><div class="tech-list"><span>MongoDB</span><span>Express.js</span><span>React.js</span><span>Node.js</span></div></div>
+              <div class="project-art" aria-hidden="true"><span class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/><circle cx="17" cy="15" r="1"/></svg></span></div>
+            </article>
+          </div>
+          <div class="slider-footer"><div class="slide-indicators" role="group" aria-label="Choose project"><button class="slide-indicator" type="button" aria-label="Show project 1" aria-current="true" data-slide="0"></button><button class="slide-indicator" type="button" aria-label="Show project 2" aria-current="false" data-slide="1"></button><button class="slide-indicator" type="button" aria-label="Show project 3" aria-current="false" data-slide="2"></button></div><div class="slide-controls"><button class="slide-button" id="previousProject" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="slide-button" id="nextProject" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-divider" id="experience" aria-labelledby="experience-title">
+      <div class="wrap"><div class="section-heading"><div><p class="section-kicker">Where I’ve worked</p><h2 id="experience-title">Experience</h2></div></div>
+        <div class="experience">
+          <article class="experience-item"><span class="timeline-mark" aria-hidden="true"></span><div><h3 class="job-title">Software Development Facilitator<span class="company">TrainX</span></h3><div class="job-date">July 2026 – Present</div></div></article>
+          <article class="experience-item"><span class="timeline-mark" aria-hidden="true"></span><div><h3 class="job-title">Full Stack Software Engineer Intern<span class="company">Admix Enterprises</span></h3><div class="job-date">August 2025 – June 2026</div></div></article>
+          <article class="experience-item"><span class="timeline-mark" aria-hidden="true"></span><div><h3 class="job-title">Software Engineer Intern<span class="company">Avijo</span></h3><div class="job-date">December 2024 – July 2025</div></div></article>
+          <article class="experience-item"><span class="timeline-mark" aria-hidden="true"></span><div><h3 class="job-title">React Developer Intern<span class="company">Celebal Technologies</span></h3><div class="job-date">May 2025 – June 2025</div></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="contact-section section-divider" id="contact" aria-labelledby="contact-title"><div class="wrap"><div class="contact-panel"><div><p class="section-kicker">Get in touch</p><h2 id="contact-title">Let’s build something useful.</h2><p>Based in Jabalpur, Madhya Pradesh, India</p></div><div class="contact-methods"><a class="contact-email" href="mailto:vinaypatel898944@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>vinaypatel898944@gmail.com</a><div class="social-links"><a class="social-link" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub placeholder link">GitHub ↗</a><a class="social-link" href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn placeholder link">LinkedIn ↗</a></div></div></div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Vinay Patel</span><span class="footer-meta">Full Stack Software Engineer · Jabalpur, India · <a href="tel:+918770686758">+91 8770686758</a></span></div></footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const storedTheme = localStorage.getItem('vinay-portfolio-theme');
+      if (storedTheme === 'dark' || storedTheme === 'light') root.dataset.theme = storedTheme;
+      const updateThemeLabel = () => themeToggle.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      updateThemeLabel();
+      themeToggle.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('vinay-portfolio-theme', root.dataset.theme);
+        updateThemeLabel();
+      });
+
+      const track = document.getElementById('projectTrack');
+      const slides = [...track.children];
+      const indicators = [...document.querySelectorAll('.slide-indicator')];
+      let currentSlide = 0;
+      const showSlide = (index) => {
+        currentSlide = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        indicators.forEach((indicator, i) => indicator.setAttribute('aria-current', String(i === currentSlide)));
+        slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== currentSlide)));
+      };
+      document.getElementById('previousProject').addEventListener('click', () => showSlide(currentSlide - 1));
+      document.getElementById('nextProject').addEventListener('click', () => showSlide(currentSlide + 1));
+      indicators.forEach((indicator) => indicator.addEventListener('click', () => showSlide(Number(indicator.dataset.slide))));
+      document.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+        if (event.key === 'ArrowLeft') showSlide(currentSlide - 1);
+        if (event.key === 'ArrowRight') showSlide(currentSlide + 1);
+      });
+      const carousel = document.querySelector('.project-shell');
+      let touchStartX = 0;
+      carousel.addEventListener('touchstart', (event) => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+      carousel.addEventListener('touchend', (event) => {
+        const delta = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(delta) > 45) showSlide(currentSlide + (delta < 0 ? 1 : -1));
+      }, { passive: true });
+      showSlide(0);
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
